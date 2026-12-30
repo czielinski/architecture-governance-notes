@@ -1,18 +1,24 @@
-# Architecture governance notes
+# Architecture governance: when do we need another platform?
 
-Practical material for making significant architecture decisions visible across teams and delivery partners.
+If two teams need the same capability, I start with the platform we already run. The useful question is which requirement it cannot meet. Sometimes the answer justifies a second platform. Sometimes it points to a gap in the shared service.
 
-## Start here
-- [Decision-record template](templates/decision-record.md)
-- [Fictional worked example](example-decision.md)
+## Two decisions to work through
 
-## Notes
-- [Decision records](decision-records.md)
-- [Guardrails and gates](guardrails-vs-gates.md)
-- [Principles](principles.md)
+- **[Three monitoring platforms. How many should we keep?](platform-consolidation.md)** Two tools overlap. A third has to keep working in isolation. The example separates a genuine constraint from a historical preference and spells out what it takes to retire a service.
+- **[Renew or replace a service platform?](example-decision.md)** The contract expires before the group strategy is clear. When is a limited renewal a better decision than an immediate migration?
 
-Use the template when a decision affects shared interfaces, service ownership, material expenditure or an agreed standard. Adapt the threshold to the organisation; routine local choices should remain with the responsible team.
+Both cases are fictional. They illustrate the trade-offs without describing an employer's systems.
 
-The worked example is fictional. It illustrates how to record assumptions and review triggers, not a decision made by an employer.
+## Use the material
 
-Personal notes and reusable templates. Text and templates are licensed under [CC BY 4.0](LICENSE).
+Start with the **[architecture decision record](templates/decision-record.md)**. For a proposed exception, name the requirement, who will own the extra work and what would allow the teams to return to the standard. If only a configuration differs, check whether you can keep a single platform and process.
+
+| Question | Note |
+| --- | --- |
+| What should a team be able to decide on its own? | [Guardrails and gates](guardrails-vs-gates.md) |
+| What will the next team need to know? | [Decision records](decision-records.md) |
+| How can we tell whether the process helps? | [Principles](principles.md) |
+
+Once the decision is made, [map responsibility for the shared service](https://github.com/czielinski/infrastructure-operating-model-notes/blob/main/templates/ownership-map.md).
+
+[Christian Zielinski](https://czielinski.de/) · Personal notes and templates · [CC BY 4.0](LICENSE)
