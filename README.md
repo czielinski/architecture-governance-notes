@@ -1,24 +1,23 @@
-# Architecture governance: when do we need another platform?
+# Architecture decisions across teams
 
-If two teams need the same capability, I start with the platform we already run. The useful question is which requirement it cannot meet. Sometimes the answer justifies a second platform. Sometimes it points to a gap in the shared service.
+If a team needs a second monitoring tool, I want to understand which alert it would miss using the one we already have. Sometimes the missing feature is a configuration change. Sometimes a whole site needs to be able to operate independently.
 
-## Two decisions to work through
+## Two examples
 
-- **[Three monitoring platforms. How many should we keep?](platform-consolidation.md)** Two tools overlap. A third has to keep working in isolation. The example separates a genuine constraint from a historical preference and spells out what it takes to retire a service.
-- **[Renew or replace a service platform?](example-decision.md)** The contract expires before the group strategy is clear. When is a limited renewal a better decision than an immediate migration?
+[Three monitoring platforms. How many should we keep?](platform-consolidation.md) Two divisions can share a platform. An isolated group of systems still needs its own monitoring. The decision record shows what the teams would test before switching off the redundant service.
 
-Both cases are fictional. They illustrate the trade-offs without describing an employer's systems.
+[Renew or replace a service platform?](example-decision.md) A contract expires before the group has decided how closely to integrate its IT operations. A short renewal might be worth paying for.
 
-## Use the material
+Both examples use fictional organisations.
 
-Start with the **[architecture decision record](templates/decision-record.md)**. For a proposed exception, name the requirement, who will own the extra work and what would allow the teams to return to the standard. If only a configuration differs, check whether you can keep a single platform and process.
+## Recording a decision
 
-| Question | Note |
-| --- | --- |
-| What should a team be able to decide on its own? | [Guardrails and gates](guardrails-vs-gates.md) |
-| What will the next team need to know? | [Decision records](decision-records.md) |
-| How can we tell whether the process helps? | [Principles](principles.md) |
+The [decision record](templates/decision-record.md) has space for the options and the reasons behind the choice. For an exception I’d also write down the specific condition that would make it unnecessary. If that condition changes, the next team has a reason to revisit the decision.
 
-Once the decision is made, [map responsibility for the shared service](https://github.com/czielinski/infrastructure-operating-model-notes/blob/main/templates/ownership-map.md).
+- [Guardrails and gates](guardrails-vs-gates.md) covers decisions a team can take without another review.
+- [Decision records](decision-records.md) explains what’s worth keeping for the next project.
+- [Principles](principles.md) suggests ways to check whether the review process helps.
 
-[Christian Zielinski](https://czielinski.de/) · Personal notes and templates · [CC BY 4.0](LICENSE)
+Once the teams agree on a platform, [work out who will run it](https://github.com/czielinski/infrastructure-operating-model-notes/blob/main/templates/ownership-map.md).
+
+[Christian Zielinski](https://czielinski.de/) · [CC BY 4.0](LICENSE)
